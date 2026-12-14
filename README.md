@@ -70,6 +70,30 @@ Order Processor
 4. Run Order Processor.
 5. Test REST APIs using Postman.
 
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Client / Postman]
+    B[Order Service - Spring Boot]
+    C[(PostgreSQL Database)]
+    D[Kafka Producer]
+    E[Apache Kafka Broker]
+    F[order-topic]
+    G[Kafka Consumer]
+    H[Order Processor - Spring Boot]
+    I[(Order Database)]
+
+    A -->|REST API| B
+    B -->|Save Order| C
+    B --> D
+    D -->|Publish Event| E
+    E --> F
+    F -->|Consume Event| G
+    G --> H
+    H -->|Update Order Status| I
+
 ## Future Enhancements
 
 - Centralized exception handling.
